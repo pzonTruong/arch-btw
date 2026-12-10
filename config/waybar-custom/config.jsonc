@@ -19,7 +19,7 @@
     "group/hardware",
     "group/volume",
     "pulseaudio#microphone",
-    "network",
+    "custom/connectivity",
     "custom/notification",
     "custom/language",
     "clock"
@@ -75,22 +75,12 @@
     "format-source-muted": "",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
   },
-  "network": {
-    "format-wifi": "{icon}",
-    "format-ethernet": "󰈀",
-    "format-disconnected": "󰖪",
-    "format-disabled": "󰖪",
-    "format-icons": [
-      "󰤯",
-      "󰤟",
-      "󰤢",
-      "󰤥",
-      "󰤨"
-    ],
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)\nWi-Fi and Bluetooth · Super+Alt+W",
-    "tooltip-format-disconnected": "Disconnected\nWi-Fi and Bluetooth · Super+Alt+W",
-    "tooltip-format": "Wi-Fi and Bluetooth · Super+Alt+W",
-    "tooltip-format-ethernet": "Ethernet\nWi-Fi and Bluetooth · Super+Alt+W"
+  "custom/connectivity": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/connectivity.py\"",
+    "return-type": "json",
+    "format": "{}",
+    "escape": true,
+    "restart-interval": 5
   },
   "custom/notification": {
     "format": "󰂚",

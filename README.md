@@ -33,7 +33,7 @@ cd arch-btw
 
 Sign out and back into Hyprland after installation. Use `./install.sh` without `--deps` if you already have the packages. The installer backs up files it replaces to `${XDG_STATE_HOME:-~/.local/state}/arch-btw/backups/` and prints the backup path. It leaves display manager, network service, and audio service setup to your existing Arch installation.
 
-The desktop includes Waybar, Rofi and Hyprlauncher, Hyprpaper, SwayNC, Ghostty, and Fcitx5 with English, Vietnamese Telex, and Chinese Pinyin. The Waybar connectivity icon shows network status. With the optional [L1p0-Menus package](https://aur.archlinux.org/packages/l1p0-menus-git), **Super+Alt+W** opens a shared Wi-Fi and Bluetooth popup. Without L1p0-Menus, the shortcut opens Network Connections, and Bluetooth Manager is available in the app launcher.
+The desktop includes Waybar, Rofi and Hyprlauncher, Hyprpaper, SwayNC, Ghostty, and Fcitx5 with English, Vietnamese Telex, and Chinese Pinyin. The Waybar connectivity icon shows network status. A lavender underline indicates that Bluetooth is on, and hovering shows the Bluetooth state. With the optional [L1p0-Menus package](https://aur.archlinux.org/packages/l1p0-menus-git), **Super+Alt+W** opens a shared Wi-Fi and Bluetooth popup. Without L1p0-Menus, the shortcut opens Network Connections, and Bluetooth Manager is available in the app launcher.
 
 ## Wallpaper
 

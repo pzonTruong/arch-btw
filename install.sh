@@ -50,7 +50,7 @@ if "$install_dependencies"; then
     packages=(
         hyprland hyprland-guiutils hyprlauncher hyprpaper rofi
         swaync ghostty dolphin networkmanager network-manager-applet
-        nm-connection-editor bluez bluez-utils blueman upower
+        nm-connection-editor libnm bluez bluez-utils blueman upower python-gobject
         pipewire-audio pipewire-pulse wireplumber playerctl pavucontrol
         fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt
         fcitx5-unikey fcitx5-chinese-addons
@@ -58,7 +58,7 @@ if "$install_dependencies"; then
         noto-fonts noto-fonts-cjk ttf-jetbrains-mono-nerd
     )
     if ! command -v waybar >/dev/null; then packages+=(waybar); fi
-    if "$power_profiles"; then packages+=(power-profiles-daemon python-gobject); fi
+    if "$power_profiles"; then packages+=(power-profiles-daemon); fi
     if "$dry_run"; then
         printf 'Pacman packages: %s\n' "${packages[*]}"
     else

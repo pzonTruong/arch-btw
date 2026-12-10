@@ -27,7 +27,7 @@ window#waybar {
 
 #custom-launcher, #clock,
 #cpu, #memory, #disk, #battery,
-#pulseaudio, #network, #custom-notification, #custom-language {
+#pulseaudio, #custom-connectivity, #custom-notification, #custom-language {
     padding: 0 10px;
 }
 
@@ -60,7 +60,8 @@ window#waybar {
 }
 
 #custom-launcher, #cpu, #mpris { color: @lavender; }
-#memory, #network.wifi, #network.ethernet { color: @blue; }
+#memory, #custom-connectivity.wifi, #custom-connectivity.ethernet { color: @blue; }
+#custom-connectivity.bluetooth-on { text-decoration: underline; text-decoration-color: @lavender; }
 #disk { color: @rose; }
 #battery { color: @green; }
 #battery.charging, #battery.plugged { color: @blue; }
