@@ -634,6 +634,33 @@ scale trough slider:hover {
     background-color: rgba(185, 224, 239, 0.22);
 }
 
+.network-layer {
+    background-color: rgba(60, 55, 73, 0.94);
+}
+
+.network-layer .network-card {
+    background-color: #534d61;
+}
+
+.network-layer .network-card.active {
+    background-color: #455863;
+}
+
+.network-layer .header-button.active label,
+.network-layer .header-button.active image,
+.network-layer .connect-button label,
+.network-layer .forget-button label,
+.network-layer .confirm-button label,
+.network-layer .popup-button label {
+    color: #3e394b;
+}
+
+.network-layer button:focus-visible,
+.network-layer switch:focus-visible {
+    outline: 2px solid #d1c8db;
+    outline-offset: 2px;
+}
+
 .wifi-icon {
     margin-left: 5px;
 

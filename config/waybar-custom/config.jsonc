@@ -26,8 +26,8 @@
   ],
   "custom/launcher": {
     "format": "󰀻",
-    "tooltip": false,
-    "on-click": "rofi -show drun"
+    "tooltip-format": "Search apps · Super+R",
+    "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/toggle-pastel-search.sh\""
   },
   "wlr/taskbar": {
     "format": "{icon}",
@@ -85,7 +85,7 @@
   "custom/notification": {
     "format": "󰂚",
     "on-click": "swaync-client -t",
-    "tooltip": false
+    "tooltip-format": "Notifications · Super+N"
   },
   "custom/language": {
     "exec": "\"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/language.sh\"",
@@ -93,7 +93,7 @@
     "format": "{}",
     "on-click": "fcitx5-remote -t",
     "on-click-right": "fcitx5-configtool",
-    "tooltip": false
+    "tooltip-format": "Input language\nSuper+Alt+1 · English\nSuper+Alt+2 · Vietnamese\nSuper+Alt+3 · Chinese"
   },
   "group/volume": {
     "orientation": "horizontal",

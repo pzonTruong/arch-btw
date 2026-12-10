@@ -12,11 +12,13 @@ All screenshots use the bundled sunrise wallpaper.
 
 ### Super+R launcher
 
-![Translucent Rofi app launcher with a centered search field and lavender selection](assets/screenshots/launcher.png)
+![Translucent Rofi app launcher with a centered search field, lavender selection, scrollbar, and keyboard hints](assets/screenshots/launcher.png)
+
+Open the app launcher from the Waybar grid icon or with **Super+R**.
 
 ### Wi-Fi popup
 
-![Pastel L1p0-Menus Wi-Fi popup showing one connected network and two available networks](assets/screenshots/wifi.png)
+![Pastel L1p0-Menus Wi-Fi popup with dark labels on lavender buttons, showing one connected network and two available networks](assets/screenshots/wifi.png)
 
 The Wi-Fi preview uses fictional network names.
 

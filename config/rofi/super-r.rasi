@@ -17,7 +17,7 @@ window {
 mainbox {
     padding: 12px;
     spacing: 10px;
-    children: [inputbar, listview];
+    children: [inputbar, listview, textbox-keys];
 }
 
 inputbar {
@@ -35,13 +35,23 @@ entry {
     vertical-align: 0.5;
     placeholder: "Search";
     placeholder-color: #d1c8db;
+    hide-cursor-on-empty: true;
 }
 
 listview {
-    lines: 7;
+    lines: 6;
     spacing: 5px;
     fixed-height: true;
-    scrollbar: false;
+    scrollbar: true;
+    expand: true;
+}
+
+scrollbar {
+    width: 4px;
+    handle-width: 4px;
+    background-color: rgba(238, 230, 214, 0.16);
+    handle-color: #d1c8db;
+    border-radius: 2px;
 }
 
 element {
@@ -64,4 +74,14 @@ element-icon {
 element-text {
     text-color: inherit;
     vertical-align: 0.5;
+}
+
+textbox-keys {
+    str: "↑ ↓ Navigate   ·   Enter Open   ·   Esc Close";
+    font: "Noto Sans 11";
+    expand: false;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    text-color: #eee6d6;
+    padding: 3px 0;
 }
