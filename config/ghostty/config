@@ -1,0 +1,9 @@
+theme = Catppuccin Mocha
+font-size = 12
+background-opacity = 0.85
+background-blur-radius = 20
+window-padding-x = 12
+window-padding-y = 12
+cursor-style = bar
+cursor-style-blink = true
+confirm-close-surface = false

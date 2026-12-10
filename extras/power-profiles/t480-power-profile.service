@@ -1,0 +1,10 @@
+[Unit]
+Description=Select the T480 power profile based on AC power
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/libexec/t480-power-profile.py
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

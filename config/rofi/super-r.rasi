@@ -1,0 +1,67 @@
+* {
+    font: "Noto Sans 13";
+    background-color: transparent;
+    text-color: #eee6d6;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 560px;
+    background-color: rgba(73, 68, 87, 0.82);
+    border: 1px;
+    border-color: #d1c8db;
+    border-radius: 8px;
+}
+
+mainbox {
+    padding: 12px;
+    spacing: 10px;
+    children: [inputbar, listview];
+}
+
+inputbar {
+    margin: 0px 106px;
+    padding: 4px 10px;
+    background-color: rgba(62, 57, 75, 0.70);
+    border: 1px;
+    border-color: #756d80;
+    border-radius: 5px;
+    children: [entry];
+}
+
+entry {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    placeholder: "Search";
+    placeholder-color: #d1c8db;
+}
+
+listview {
+    lines: 7;
+    spacing: 5px;
+    fixed-height: true;
+    scrollbar: false;
+}
+
+element {
+    padding: 8px 10px;
+    spacing: 10px;
+    border-radius: 5px;
+    children: [element-icon, element-text];
+}
+
+element selected {
+    background-color: #d1c8db;
+    text-color: #3e394b;
+}
+
+element-icon {
+    size: 20px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}

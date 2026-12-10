@@ -1,0 +1,878 @@
+/* Pastel Frosted Glass | L1p0-Menus | user stylesheet
+ * Based on the supplied application stylesheet.
+ * Main panel opacity: 0.82; lower to 0.72 for more transparency.
+ */
+
+*{
+    all: unset;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    color: #f5edf7;
+    font-size: 14px;
+}
+
+.audio-window,
+.brightness-window,
+.calendar-window,
+.battery-window,
+.network-window {
+    background-color: transparent;
+}
+
+.audio-layer,
+.brightness-layer,
+.calendar-layer,
+.battery-layer,
+.network-layer {
+    background: transparent;
+    background-image: none;
+
+    background-color: rgba(73, 68, 87, 0.82);
+
+    padding: 16px;
+
+    border-radius: 24px;
+
+    border: none;
+}
+
+
+.header {
+    background-color: rgba(245, 237, 247, 0.12);
+    border-radius: 9999px;
+
+    border: none;
+    box-shadow: none;
+}
+
+.header-button {
+    font-weight: 900;
+    font-size: medium;
+    padding: 4px;
+    margin: 5px 5px 5px 5px;
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 9999px;
+    border: none;
+    box-shadow: none;
+}
+
+.header-button.active,
+.header-button.active:hover {
+    color: #494457;
+
+    background-color: #d8c4e5;
+    border-radius: 999px;
+    box-shadow: none;
+}
+.header-button:hover {
+    background-color: rgba(216, 196, 229, 0.20);
+
+    border-color: transparent;
+    border-radius: 9999px;
+    transition: none;
+}
+
+
+button {
+    background-color: rgba(245, 237, 247, 0.12);
+    color: white;
+
+    border-radius: 14px;
+
+    border: none;
+    padding: 5px;
+    font-weight: bold;
+}
+
+button:checked {
+    background-color: #d8c4e5;
+
+    color: #494457;
+}
+button:checked image {
+    color: #494457;
+}
+
+scale trough {
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    color: #d8c4e5;
+    transition: none;
+}
+
+scale highlight {
+    padding: 8px;
+    border: 1px solid #d8c4e5;
+    border-radius: 20px;
+    transition: none;
+    background: #d8c4e5;
+}
+scale contents trough slider {
+    min-height: 18px;
+    min-width: 18px;
+    margin: -10px;
+    margin-left: -20px;
+}
+scale trough highlight:hover {
+    padding: 8px;
+    background: #d8c4e5;
+    border: 1px solid #f5edf7;
+    border-radius: 20px;
+    transition: none;
+}
+scale trough slider:hover {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+.volume-slider {
+    padding: 8px;
+    margin: 0px;
+    border-radius: 12px;
+    background: transparent;
+    color: #f5edf7;
+    border: 0px solid #d8c4e5;
+}
+
+.volume-slider.muted highlight,
+.volume-slider.muted trough {
+    background-color: rgba(216, 196, 229, 0.3);
+
+}
+
+.percent-text {
+    font-weight: 900;
+    color: #f5edf7;
+    font-size: 13px;
+}
+
+.audio-device-menu {
+    background: transparent;
+    background-image: none;
+
+    background-color: rgba(73, 68, 87, 0.94);
+    color: #f5edf7;
+
+    border-radius: 20px;
+    padding: 0px;
+    margin: 10px;
+
+    border: none;
+}
+
+.audio-device-button {
+    color: #f5edf7;
+    font-weight: 900;
+    background-color: rgba(216, 196, 229, 0.2);
+    border-radius: 20px;
+    margin: 2px;
+    border: none;
+}
+.audio-device-button.active{
+    font-weight: 900;
+
+    color: #494457;
+    background-color: #d8c4e5;
+}
+
+.audio-device-button:hover {
+    background-color: rgba(216, 196, 229, 0.7);
+    transition: none;
+}
+
+.audio-menu-button {
+    background-color: transparent;
+    color: #f5edf7;
+    padding: 0px;
+    margin: 5px;
+    border: none;
+}
+.audio-menu-button:hover {
+    color: rgba(216, 196, 229, 0.4);
+    transition: none;
+    background-color: transparent;
+
+}
+
+.night-switch,
+.wifi-switch,
+.network-switch,
+.wifi-switch.disabled:checked {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    min-width: 32px;
+    min-height: 10px;
+}
+.night-switch:checked,
+.wifi-switch:checked,
+.network-switch:checked {
+    background-color: #d8c4e5;
+}
+.night-switch:checked > slider,
+.wifi-switch:checked > slider,
+.network-switch:checked > slider {
+    background-color: #f5edf7;
+
+    border: none;
+    border-radius: 9999px;
+    min-width: 22px;
+    min-height: 22px;
+}
+.night-switch:hover > slider,
+.wifi-switch:hover > slider,
+.network-switch:hover > slider {
+    box-shadow: 0 0px 16px rgba(255, 255, 255, 0.5);
+}
+.night-switch > slider,
+.wifi-switch > slider,
+.network-switch > slider,
+.wifi-switch.disabled:checked > slider {
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 1px solid #f5edf7;
+    border-radius: 9999px;
+    min-width: 22px;
+    min-height: 22px;
+}
+
+.night-switch > image,
+.wifi-switch > image,
+.network-switch > image,
+.wifi-switch.disabled:checked > image {
+    color: transparent; }
+
+.clock {
+    font-size: 40px;
+    font-weight: 900;
+
+}
+
+.date {
+    padding: 2px;
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.calendar {
+    background-color: transparent;
+    color: #f5edf7;
+    font-size: 1.1em;
+    padding: 20px;
+}
+
+.calendar > header {
+    background-color: #d8c4e5;
+
+    color: #494457;
+    border-radius: 10px;
+}
+
+.calendar > header > stack > label {
+    font-variant: small-caps;
+}
+
+.calendar > header > button {
+    border: none;
+    background-color: transparent;
+    color: #f5edf7;
+}
+
+.calendar > grid > .day-name {
+    color: #494457;
+    font-variant: small-caps;
+    background-color: #d8c4e5;
+    border: none;
+}
+
+.calendar > grid > .day-name:first-child {
+    border-radius: 0px;
+}
+
+.calendar > grid > .today,
+.calendar > grid > .today:checked {
+    background-color: #d8c4e5;
+
+    color: #494457;
+    border-radius: 10px;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.calendar > grid > .other-month {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.calendar > grid > label:selected {
+    background-color: #d8c4e5;
+    border-radius: 10px;
+}
+
+.calendar > grid > label:checked {
+    /*background-color: rgba(216, 196, 229, 0.5);*/
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #000000;
+    font-weight: 700;
+    font-style: italic;
+    border-radius: 10px;
+}
+
+.calendar > grid > label {
+    border: 1px solid rgba(0, 0, 0, 0.0);
+}
+
+.weather-temp {
+    font-size: 30px;
+    padding-right: 5px;
+}
+
+.weather-feel {
+    font-size: 15px;
+}
+
+.weather-icon {
+    -gtk-icon-size: 45px;
+}
+
+.weather-description {
+    padding-bottom: 5px;
+}
+
+.weather-city {
+    font-size: 10px;
+    padding-bottom: 15px;
+}
+
+.weather-sunrise,
+.weather-sunset {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    padding: 10px;
+    padding-bottom: 15px;
+
+}
+
+.sunset-icon,
+.sunrise-icon {
+    padding-bottom: 5px;
+}
+
+.upcoming-container {
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.upcoming-description {
+    font-size: 9px;
+    min-height: 30px;
+}
+
+.upcoming-items-container{
+    padding: 2px;
+    margin: 5px;
+    margin-bottom: 1px;
+    margin-top: 10px;
+}
+
+.upcoming-icons {
+    -gtk-icon-size: 20px;
+}
+
+.upcoming-time {
+    font-weight: 600;
+}
+
+.popup-weather-panel {
+    /*background-color: rgba(216, 196, 229, 1);*/
+
+    background: transparent;
+    background-image: none;
+
+    background-color: rgba(73, 68, 87, 0.94);
+    color: #f5edf7;
+
+    border-radius: 20px;
+    padding: 0px;
+    margin: 10px;
+
+    border: none;
+}
+
+.popup-upcoming-items-container {
+    margin: 10px;
+    min-width: 45px;
+}
+.popup-upcoming-description {
+    font-size: 7px;
+    min-height: 30px;
+}
+
+.popup-upcoming-icons {
+    -gtk-icon-size: 25px;
+}
+
+.popup-upcoming-time {
+    font-weight: 600;
+}
+
+.popup-upcoming-date {
+    border-bottom: 1px solid #f5edf7;
+    font-weight: 900;
+    font-size: 20px;
+    min-width: 40px;
+    padding: 10px;
+    margin-bottom: 10px;
+
+}
+
+.weather-menu-button {
+    -gtk-icon-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 0px;
+    padding: 0px;
+    border-radius: 2px;
+    border: none;
+    background-color: transparent;
+}
+
+.weather-menu-button:hover {
+    color: rgba(216, 196, 229, 0.4);
+    transition: none;
+}
+
+.battery-level-bar {
+    border: none;
+    border-radius: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+    padding: 5px;
+
+}
+
+.battery-level-bar > trough > block.empty {
+    background-color: #f5edf7;
+    border: none;
+    border-radius: 20px;
+    color: #f5edf7;
+
+}
+
+.battery-level-bar > trough > block.filled {
+    background-color: #d8c4e5;
+    border-radius: 20px;
+    border: none;
+    color: #f5edf7;
+}
+
+.battery-name{
+    font-size: 13px;
+    font-weight: 900;
+}
+.battery-level {
+    font-size: 13px;
+    font-weight: 900;
+    min-width: 50px;
+}
+
+.battery-menu-button,
+.wifi-details-button {
+    -gtk-icon-size: 13px;
+    padding: 0px;
+    border-radius: 2px;
+    border: none;
+    background-color: transparent;
+}
+
+.battery-menu-button:hover,
+.wifi-details-button:hover {
+    color: rgba(216, 196, 229, 0.4);
+    transition: none;
+}
+
+.batterys-container {
+    padding: 20px;
+}
+
+.battery-icon {
+    -gtk-icon-size: 20px;
+    color: #f5edf7;
+}
+
+.floating-panel{
+    /*background-color: rgba(216, 196, 229, 1);*/
+
+    background: transparent;
+    background-image: none;
+
+    background-color: rgba(73, 68, 87, 0.94);
+
+    border-radius: 20px;
+    margin: 10px;
+
+    border: none;
+}
+
+.popup-parameter {
+    font-size: 13px;
+    color: #f5edf7;
+
+}
+
+.popup-value {
+    font-size: 13px;
+    font-weight: 900;
+    color: #f5edf7;
+}
+
+.close-icon {
+    -gtk-icon-size: 15px;
+}
+
+.close-button {
+    background-color: #f5edf7;
+    border: 1px solid #f5edf7;
+    border-radius: 10px;
+    color: #000000;
+}
+
+.close-button:hover {
+    background-color: #d8c4e5;
+
+    color: #494457;
+    transition: none;
+}
+
+.combined-battery-icon {
+    transform: scale(2);
+    color: #f5edf7;
+}
+
+.combined-battery-level {
+    font-size: 45px;
+    font-weight: 900;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.combined-battery-status {
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.battery-overlay {
+    padding: 20px;
+}
+
+.half-circle-bar {
+    color: #d8c4e5;
+    border-image: none;
+    outline: none;
+}
+.half-circle-bar.background {
+    color: #f5edf7;
+}
+
+.time-to,
+.battery-rate {
+    padding: 10px;
+    border: 1px solid #f5edf7;
+    border-radius: 20px;
+    font-weight: 900;
+    font-size: 15px;
+    background-color: #d8c4e5;
+    color: #494457;
+}
+
+.power-profile-button {
+    padding: 7px;
+    margin: 3px;
+    border: 1px solid #f5edf7;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #000000;
+    border-radius: 20px;
+    transition: none;
+}
+
+
+.power-profile-button.active,
+.power-profile-button.active:hover {
+    background-color: #d8c4e5;
+
+    color: #494457;
+    border: 1px solid #f5edf7;
+    transition: none;
+}
+
+.power-profile-button:hover {
+    background-color: rgba(216, 196, 229, 0.7);
+    color: #f5edf7;
+}
+
+.power-profile-container {
+    background-color: rgba(216, 196, 229, 0.2);
+    padding: 17px;
+    border-radius: 20px;
+}
+
+.power-profile-icon {
+    padding: 3px;
+}
+
+.power-profile-name {
+    font-size: 8px;
+}
+
+.network-card {
+    background-color: rgba(245, 237, 247, 0.12);
+
+    border-radius: 16px;
+
+    padding: 10px;
+
+    margin: 5px 0;
+
+}
+
+.network-card.active {
+    box-shadow: none;
+    background-color: rgba(185, 224, 239, 0.22);
+}
+
+.wifi-icon {
+    margin-left: 5px;
+
+    margin-right: 12px;
+    -gtk-icon-size: 25px;
+    color: #b9e0ef;
+}
+
+.wifi-reload,
+.saved-menu-button,
+.bluetooth-reload,
+.bluetooth-settings-btn,
+.vpn-menu-button {
+    background-color: rgba(245, 237, 247, 0.18);
+
+    border-radius: 16px;
+
+    color: #f5edf7;
+    padding: 7px 20px 7px 20px;
+    border: none;
+}
+
+.wifi-reload:hover,
+.saved-menu-button:hover,
+.bluetooth-reload:hover,
+.bluetooth-settings-btn:hover,
+.vpn-menu-button:hover {
+    background-color: rgba(216, 196, 229, 0.28);
+    transition: none;
+
+    box-shadow: none;
+}
+
+.reload-icon.active {
+    animation: none;
+    color: #f5edf7;
+
+}
+
+.reload-icon {
+    animation: none;
+}
+
+.bluetooth-reload {
+    padding: 11px 20px 11px 20px;
+}
+
+.connect-button,
+.forget-button,
+.confirm-button,
+.popup-button {
+    background-color: #d8c4e5;
+
+    color: #494457;
+
+    border-radius: 14px;
+    border: none;
+}
+
+.connect-button:hover,
+.forget-button:hover,
+.confirm-button:hover,
+.popup-button:hover {
+    background-color: #e9bbc8;
+    transition: none;
+    color: #494457;
+}
+
+.connect-button,
+.popup-button {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.header-label {
+    font-size: 12px;
+    font-weight: 900;
+
+    color: #f5edf7;
+    margin: 10px;
+}
+
+.password-entry {
+    background-color: rgba(245, 237, 247, 0.10);
+    color: #f5edf7;
+
+    border: 1px solid rgba(216, 196, 229, 0.35);
+
+    border-radius: 12px;
+    padding: 10px;
+
+    box-shadow: none;
+}
+
+.password-entry > .caps-lock-indicator {
+    padding: 5px;
+    color: #f5edf7;
+}
+
+.spinner.active {
+    animation: none;
+    color: #f5edf7;
+    opacity: 1;
+}
+
+.spinner {
+    color: transparent;
+}
+
+.floating-panel-wifi {
+    background: transparent;
+    background-image: none;
+
+    background-color: rgba(73, 68, 87, 0.94);
+
+    border: none;
+
+    border-radius: 20px;
+    margin: 10px;
+}
+
+.autoconnect-switch,
+.popup-switch {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    margin: 10px;
+}
+.autoconnect-switch:checked,
+.popup-switch:checked {
+    background-color: #d8c4e5;
+}
+.autoconnect-switch:checked > slider,
+.popup-switch:checked > slider {
+    background-color: #f5edf7;
+
+    border: none;
+    border-radius: 9999px;
+}
+.autoconnect-switch:hover > slider,
+.popup-switch:hover > slider {
+    box-shadow: 0 0px 16px rgba(255, 255, 255, 0.5);
+}
+.autoconnect-switch > slider,
+.popup-switch > slider {
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 1px solid #f5edf7;
+    border-radius: 9999px;
+}
+
+.autoconnect-switch > image,
+.popup-switch > image {
+    color: transparent; }
+
+.saved-network-card {
+    background-color: rgba(245, 237, 247, 0.12);
+
+    border-radius: 16px;
+
+    padding: 10px;
+
+    margin: 5px 0;
+
+}
+
+.subname {
+    color: #d1c8db;
+
+    opacity: 1;
+    -gtk-icon-size: 13px;
+}
+
+.popup-switch {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    margin: 0px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.auth-code {
+    font-size: 40px;
+    font-weight: 900;
+}
+
+.discoverable-label {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+
+}
+
+.error-not-found {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.popup-entry {
+    background-color: transparent;
+    color: #f5edf7;
+    font-weight: 900;
+   /*border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;*/
+    padding: 1px;
+    /*box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.3);*/
+}
+
+.popup-entry.error {
+    color: red;
+    animation: none;
+}
+
+
+.scrolled-menu scrollbar.vertical {
+    background-color: rgba(255, 255, 255, 0.5);
+    min-width: 2px;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.scrolled-menu scrollbar.vertical:hover,
+.scrolled-menu scrollbar.vertical:hover slider {
+    min-width: 7px;
+    transition: none;
+}
+
+.scrolled-menu scrollbar.vertical slider {
+    background-color: #d8c4e5;
+    min-width: 2px;
+    min-height: 30px;
+    border-radius: 10px;
+    opacity: 1;
+}
+
+.scrolled-menu overshoot.top {
+    background: linear-gradient(to bottom, rgba(216, 196, 229, 0.4), rgba(216, 196, 229, 0));
+    border-radius: 0px 0px 999px 999px;
+}
+
+.scrolled-menu overshoot.bottom {
+    background: linear-gradient(to top, rgba(216, 196, 229, 0.4), rgba(216, 196, 229, 0));
+    border-radius: 999px 999px 0px 0px;
+}

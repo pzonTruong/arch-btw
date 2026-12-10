@@ -1,0 +1,11 @@
+{
+    "network": {
+        "margin": "10, 10",
+        "anchor": "top-right",
+        "notification": true
+    },
+    "bluetooth": {
+        "margin": "10, 10",
+        "anchor": "top-right"
+    }
+}

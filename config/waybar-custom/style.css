@@ -1,0 +1,106 @@
+@define-color base #494457;
+@define-color text #eee6d6;
+@define-color border #756d80;
+@define-color lavender #d1c8db;
+@define-color blue #b9d5df;
+@define-color green #c4d8c0;
+@define-color amber #e3cb9d;
+@define-color rose #ddb8bf;
+@define-color hover #5e566b;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @base;
+    color: @text;
+    border: 1px solid @border;
+    border-radius: 5px;
+}
+
+#mpris {
+    padding: 0 6px;
+}
+
+#custom-launcher, #clock,
+#cpu, #memory, #disk, #battery,
+#pulseaudio, #bluetooth, #network, #custom-notification, #custom-language {
+    padding: 0 10px;
+}
+
+#workspaces button, #taskbar button {
+    color: @text;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 0 10px;
+}
+
+#workspaces button.active, #taskbar button.active {
+    color: @lavender;
+    border-bottom-color: @lavender;
+}
+
+#workspaces button.urgent {
+    color: @rose;
+    border-bottom-color: @rose;
+}
+
+#workspaces button:hover, #taskbar button:hover,
+#custom-launcher:hover, #mpris:hover, #pulseaudio:hover,
+#bluetooth:hover, #network:hover, #custom-notification:hover, #custom-language:hover,
+#cpu:hover, #memory:hover, #disk:hover, #battery:hover {
+    background: @hover;
+}
+
+#custom-launcher, #cpu, #mpris { color: @lavender; }
+#memory, #network.wifi, #network.ethernet, #bluetooth.connected { color: @blue; }
+#disk { color: @rose; }
+#battery { color: @green; }
+#battery.charging, #battery.plugged { color: @blue; }
+#cpu.warning, #memory.warning, #disk.warning, #battery.warning { color: @amber; }
+#cpu.critical, #memory.critical, #disk.critical, #battery.critical,
+#pulseaudio.muted, #pulseaudio.source-muted { color: @rose; }
+
+#clock, #custom-language {
+    border-left: 1px solid @border;
+}
+
+#pulseaudio-slider {
+    padding: 0 5px;
+}
+
+#pulseaudio-slider trough, #pulseaudio-slider highlight {
+    min-height: 6px;
+    border-radius: 2px;
+}
+
+#pulseaudio-slider trough {
+    min-width: 76px;
+    background: @hover;
+}
+
+#pulseaudio-slider highlight { background: @blue; }
+
+#pulseaudio-slider slider {
+    min-width: 12px;
+    min-height: 12px;
+    background: @text;
+    border: none;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+tooltip {
+    background: @base;
+    border: 1px solid @border;
+    border-radius: 4px;
+}
+
+tooltip label { color: @text; }

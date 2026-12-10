@@ -1,0 +1,66 @@
+# Arch Btw
+
+A pastel Hyprland desktop from a ThinkPad T480. It includes a 44 px Waybar, translucent windows with distinct focus borders, a Rofi launcher with a centered search field, and an original sunrise wallpaper.
+
+![Original pastel sunrise wallpaper](assets/sunrise.png)
+
+## Install on Arch Linux
+
+Use an up-to-date Arch system with support for Hyprland’s Lua configuration. This setup was developed on Hyprland 0.57.2. Run the installer as your desktop user.
+
+```bash
+git clone https://github.com/pzonTruong/arch-btw.git
+cd arch-btw
+./install.sh --dry-run
+./install.sh --deps
+```
+
+Sign out and back into Hyprland after installation. Use `./install.sh` without `--deps` if you already have the packages. The installer backs up files it replaces to `${XDG_STATE_HOME:-~/.local/state}/arch-btw/backups/` and prints the backup path. It leaves display manager, network service, and audio service setup to your existing Arch installation.
+
+The desktop includes Waybar, Rofi and Hyprlauncher, Hyprpaper, SwayNC, Ghostty, and Fcitx5 with English, Vietnamese Telex, and Chinese Pinyin. If you install the optional [L1p0-Menus package](https://aur.archlinux.org/packages/l1p0-menus-git), the Waybar controls use the bundled popup theme. Otherwise they use the standard network and Bluetooth tools.
+
+## Wallpaper
+
+The installer uses the bundled sunrise by default. To use a different PNG, run this command.
+
+```bash
+./install.sh --wallpaper /path/to/wallpaper.png
+```
+
+Hyprpaper loads the installed copy from `~/Pictures/wallpapers/arch-btw.png`. The original artwork for this repo is available as [PNG](assets/sunrise.png) and [SVG](assets/sunrise.svg).
+
+## Shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| Super+R | Open or close the pastel app launcher |
+| Super+Space | Open the standard Rofi app launcher |
+| Super+Q / Super+E | Open Ghostty or Dolphin |
+| Super+1–0 | Switch workspaces |
+| Super+Shift+1–0 | Move a window to a workspace |
+| Super+D | Show the desktop |
+| Super+N | Open notifications |
+| Super+Alt+W / Super+Alt+B | Open Wi-Fi or Bluetooth controls |
+| Super+Alt+1 / 2 / 3 | Select English, Vietnamese, or Chinese |
+| Super+Shift+S | Capture a region |
+| Print / Alt+Print | Capture all screens or the focused monitor |
+| Super+Alt+H | Check desktop commands and Hyprland config errors |
+
+## Optional laptop power profiles
+
+On systems with UPower and a working Performance profile in `power-profiles-daemon`, this service uses Performance on AC and Power Saver on battery.
+
+```bash
+./install.sh --deps --power-profiles
+systemctl --user enable --now t480-power-profile.service
+```
+
+To stop automatic switching, run `systemctl --user disable --now t480-power-profile.service`.
+
+## Restore previous settings
+
+Use the backup path printed by the installer. The `config/` directory holds previous versions relative to your config directory. The `home/` directory holds previous versions relative to your home directory. Restore the files you want and sign in again. Files that were new have no backup.
+
+## Credits
+
+The Hyprland configuration builds on the upstream example under the [Hyprland license](licenses/hyprland.txt). The popup stylesheet adapts [L1p0-Menus](https://github.com/L1p0-M/l1p0-menus) under its [MIT license](licenses/l1p0-menus.txt).

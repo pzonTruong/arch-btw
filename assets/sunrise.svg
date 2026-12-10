@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#595670"/>
+      <stop offset=".42" stop-color="#9b91ae"/>
+      <stop offset=".77" stop-color="#ddb8bf"/>
+      <stop offset="1" stop-color="#eee6d6"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#b9d5df"/>
+      <stop offset=".42" stop-color="#779dae"/>
+      <stop offset="1" stop-color="#45465f"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff5d9" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff5d9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="reflection" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f5dfc8" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#f5dfc8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v660H0z"/>
+  <ellipse cx="1328" cy="561" rx="438" ry="296" fill="url(#glow)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M115 324c217-2 315-22 488-17 117 4 187 15 286 17m501 49c148 16 262 16 391-2" stroke="#e9d6d2" stroke-opacity=".29" stroke-width="4"/>
+    <path d="M395 403c120 6 216 1 321-7m834 53c94 3 181-5 248-17" stroke="#eee6d6" stroke-opacity=".42" stroke-width="3"/>
+  </g>
+  <circle cx="1328" cy="550" r="67" fill="#f7e4c8"/>
+  <path fill="#a49bb0" d="m0 594 118-23 78 6 114-41 91 13 93 33 90-10 149 38 142-21 102 14 118-17 56 29 170-20 94-29 129 7 133-24 143 48v88H0z"/>
+  <path fill="#827f9a" d="m0 615 112-26 119 13 117-20 96 35 134-5 63 18 183-4 152-10 143 21 138-15 87 3 114-24 162-9 102 18 98-15v76H0z"/>
+  <path fill="url(#water)" d="M0 654h1920v426H0z"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M1260 662h143m-173 11h205m-181 11h150m-187 14h230m-258 17h276m-250 19h230m-300 23h366m-305 25h220m-342 36h454m-386 40h315m-419 52h500" stroke="url(#reflection)" stroke-width="5"/>
+    <path d="M122 705h295m77 48h239m-571 42h380m158 66h220m-839 78h400m72 66h330m724-296h182m-256 89h271m-345 93h338m-214 85h292" stroke="#e0e2eb" stroke-opacity=".22" stroke-width="3"/>
+    <path d="M86 752h138m548 43h217m-764 71h345m958-120h227m-189 106h251m-918 108h235" stroke="#45465f" stroke-opacity=".22" stroke-width="4"/>
+  </g>
+  <path fill="#46465e" d="M0 1044c176-31 355-26 464-11 123 17 214 39 366 47H0z" opacity=".58"/>
+</svg>
