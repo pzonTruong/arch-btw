@@ -2,7 +2,23 @@
 
 A pastel Hyprland desktop from a ThinkPad T480. It includes a 44 px Waybar, translucent windows with distinct focus borders, a Rofi launcher with a centered search field, and an original sunrise wallpaper.
 
-![Original pastel sunrise wallpaper](assets/sunrise.png)
+## Preview
+
+All screenshots use the bundled sunrise wallpaper.
+
+### Desktop
+
+![Hyprland desktop with pastel Waybar and a translucent terminal over the sunrise wallpaper](assets/screenshots/desktop.png)
+
+### Super+R launcher
+
+![Translucent Rofi app launcher with a centered search field and lavender selection](assets/screenshots/launcher.png)
+
+### Wi-Fi popup
+
+![Pastel L1p0-Menus Wi-Fi popup showing one connected network and two available networks](assets/screenshots/wifi.png)
+
+The Wi-Fi preview uses fictional network names.
 
 ## Install on Arch Linux
 
