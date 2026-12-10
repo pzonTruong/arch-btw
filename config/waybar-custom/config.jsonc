@@ -19,7 +19,6 @@
     "group/hardware",
     "group/volume",
     "pulseaudio#microphone",
-    "bluetooth",
     "network",
     "custom/notification",
     "custom/language",
@@ -88,20 +87,10 @@
       "󰤥",
       "󰤨"
     ],
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-    "tooltip-format-disconnected": "Not connected",
-    "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/desktop-menu.sh\" network",
-    "on-click-right": "nm-connection-editor"
-  },
-  "bluetooth": {
-    "format": "󰂯",
-    "format-off": "󰂲",
-    "format-disabled": "󰂲",
-    "format-connected": "󰂱",
-    "tooltip-format": "Bluetooth: {status}",
-    "tooltip-format-connected": "{device_alias}",
-    "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/desktop-menu.sh\" bluetooth",
-    "on-click-right": "blueman-manager"
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\nWi-Fi and Bluetooth · Super+Alt+W",
+    "tooltip-format-disconnected": "Disconnected\nWi-Fi and Bluetooth · Super+Alt+W",
+    "tooltip-format": "Wi-Fi and Bluetooth · Super+Alt+W",
+    "tooltip-format-ethernet": "Ethernet\nWi-Fi and Bluetooth · Super+Alt+W"
   },
   "custom/notification": {
     "format": "󰂚",

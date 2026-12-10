@@ -340,12 +340,10 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 
 -- Custom desktop and quick settings shortcuts
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(waybar))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(scripts .. "/show-desktop.sh"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
 hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd(scripts .. "/desktop-menu.sh network"))
-hl.bind(mainMod .. " + ALT + B", hl.dsp.exec_cmd(scripts .. "/desktop-menu.sh bluetooth"))
 
 
 -- ==========================================
@@ -381,14 +379,6 @@ local screenshot = scripts .. "/screenshot.sh"
 -- Select a screen region (Windows Snipping Tool)
 hl.bind("SUPER + SHIFT + S",
     hl.dsp.exec_cmd(screenshot .. " region"))
-
--- Capture all screens
-hl.bind("PRINT",
-    hl.dsp.exec_cmd(screenshot .. " fullscreen"))
-
--- Capture focused monitor
-hl.bind("ALT + PRINT",
-    hl.dsp.exec_cmd(screenshot .. " monitor"))
 
 
 --------------------------------
@@ -455,9 +445,3 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.1
 })
-
--- System health check
-hl.bind(mainMod .. " + ALT + H",
-    hl.dsp.exec_cmd(
-        "ghostty -e " .. scripts .. "/check-setup.sh"
-    ))

@@ -27,7 +27,7 @@ window#waybar {
 
 #custom-launcher, #clock,
 #cpu, #memory, #disk, #battery,
-#pulseaudio, #bluetooth, #network, #custom-notification, #custom-language {
+#pulseaudio, #network, #custom-notification, #custom-language {
     padding: 0 10px;
 }
 
@@ -54,13 +54,13 @@ window#waybar {
 
 #workspaces button:hover, #taskbar button:hover,
 #custom-launcher:hover, #mpris:hover, #pulseaudio:hover,
-#bluetooth:hover, #network:hover, #custom-notification:hover, #custom-language:hover,
+#custom-notification:hover, #custom-language:hover,
 #cpu:hover, #memory:hover, #disk:hover, #battery:hover {
     background: @hover;
 }
 
 #custom-launcher, #cpu, #mpris { color: @lavender; }
-#memory, #network.wifi, #network.ethernet, #bluetooth.connected { color: @blue; }
+#memory, #network.wifi, #network.ethernet { color: @blue; }
 #disk { color: @rose; }
 #battery { color: @green; }
 #battery.charging, #battery.plugged { color: @blue; }

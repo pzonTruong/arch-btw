@@ -33,7 +33,7 @@ cd arch-btw
 
 Sign out and back into Hyprland after installation. Use `./install.sh` without `--deps` if you already have the packages. The installer backs up files it replaces to `${XDG_STATE_HOME:-~/.local/state}/arch-btw/backups/` and prints the backup path. It leaves display manager, network service, and audio service setup to your existing Arch installation.
 
-The desktop includes Waybar, Rofi and Hyprlauncher, Hyprpaper, SwayNC, Ghostty, and Fcitx5 with English, Vietnamese Telex, and Chinese Pinyin. If you install the optional [L1p0-Menus package](https://aur.archlinux.org/packages/l1p0-menus-git), the Waybar controls use the bundled popup theme. Otherwise they use the standard network and Bluetooth tools.
+The desktop includes Waybar, Rofi and Hyprlauncher, Hyprpaper, SwayNC, Ghostty, and Fcitx5 with English, Vietnamese Telex, and Chinese Pinyin. The Waybar connectivity icon shows network status. With the optional [L1p0-Menus package](https://aur.archlinux.org/packages/l1p0-menus-git), **Super+Alt+W** opens a shared Wi-Fi and Bluetooth popup. Without L1p0-Menus, the shortcut opens Network Connections, and Bluetooth Manager is available in the app launcher.
 
 ## Wallpaper
 
@@ -50,17 +50,14 @@ Hyprpaper loads the installed copy from `~/Pictures/wallpapers/arch-btw.png`. Th
 | Shortcut | Action |
 | --- | --- |
 | Super+R | Open or close the pastel app launcher |
-| Super+Space | Open the standard Rofi app launcher |
 | Super+Q / Super+E | Open Ghostty or Dolphin |
 | Super+1–0 | Switch workspaces |
 | Super+Shift+1–0 | Move a window to a workspace |
 | Super+D | Show the desktop |
 | Super+N | Open notifications |
-| Super+Alt+W / Super+Alt+B | Open Wi-Fi or Bluetooth controls |
+| Super+Alt+W | Open the shared Wi-Fi and Bluetooth popup |
 | Super+Alt+1 / 2 / 3 | Select English, Vietnamese, or Chinese |
 | Super+Shift+S | Capture a region |
-| Print / Alt+Print | Capture all screens or the focused monitor |
-| Super+Alt+H | Check desktop commands and Hyprland config errors |
 
 ## Optional laptop power profiles
 
