@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for upcoming Waybar calendar events
+
+[Timer]
+OnActiveSec=1s
+OnCalendar=minutely
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

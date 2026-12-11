@@ -5,6 +5,11 @@
     font-size: 13px;
 }
 
+.waybar-popup.popup-backdrop {
+    /* Keep the input surface mapped even when GTK skips fully transparent windows. */
+    background: rgba(0, 0, 0, 0.004);
+}
+
 .popup-content {
     background: rgba(60, 55, 73, 0.96);
     border: 1px solid #a89ab7;
@@ -118,6 +123,23 @@
 
 .calendar-event-time {
     color: #b9d5df;
+}
+
+.waybar-popup .has-reminder button {
+    color: #d1c8db;
+}
+
+.waybar-popup .calendar-reminder-amount button {
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+.calendar-reminder > contents, .waybar-popup dropdown popover > contents {
+    background: #494457;
+    color: #eee6d6;
+    border: 1px solid #756d80;
+    border-radius: 6px;
+    padding: 10px;
 }
 
 .popup-error {

@@ -1,0 +1,6 @@
+[Unit]
+Description=Deliver pending Waybar calendar reminders
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %E/waybar-custom/calendar_reminders.py

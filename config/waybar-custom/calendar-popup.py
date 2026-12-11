@@ -1,71 +1,82 @@
 #!/usr/bin/env python3
 """Waybar calendar and local events."""
 
-from calendar import monthrange
 from datetime import date
-import os
-from pathlib import Path
-import re
 import sqlite3
+import subprocess
 
+from calendar_events import REMINDER_LIMITS, REPEAT_LABELS, Events, Reminder, calendar_path
 from popup_window import CALENDAR_APP_ID, CLOCK_APP_ID, GLib, Gtk, Pango, PopupApplication, PopupWindow
 
 
-def event_time(value):
-    value = value.strip()
-    if not value:
-        return ""
-    if not re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d", value):
-        raise ValueError("Enter a time like 09:30, or leave it blank.")
-    return value.zfill(5)
+def enable_reminders():
+    subprocess.run([
+        "systemctl", "--user", "enable", "--now", "--quiet", "arch-btw-calendar-reminders.timer",
+    ], check=True, capture_output=True, text=True, timeout=5)
 
 
-class Events:
-    def __init__(self, path):
-        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        self.db = sqlite3.connect(path)
-        with self.db:
-            self.db.execute("""
-                CREATE TABLE IF NOT EXISTS events (
-                    id INTEGER PRIMARY KEY,
-                    day TEXT NOT NULL,
-                    time TEXT NOT NULL,
-                    title TEXT NOT NULL
-                )
-            """)
-            self.db.execute("CREATE INDEX IF NOT EXISTS events_by_day ON events(day)")
+def repeat_picker(repeat="once"):
+    picker = Gtk.DropDown.new_from_strings(list(REPEAT_LABELS.values()))
+    picker.set_selected(list(REPEAT_LABELS).index(repeat))
+    picker.set_tooltip_text("How often the event repeats")
+    return picker
 
-    def add(self, day, time, title):
-        with self.db:
-            self.db.execute(
-                "INSERT INTO events (day, time, title) VALUES (?, ?, ?)",
-                (day.isoformat(), event_time(time), title),
-            )
 
-    def remove(self, event_id):
-        with self.db:
-            self.db.execute("DELETE FROM events WHERE id = ?", (event_id,))
+class ReminderFields(Gtk.Box):
+    def __init__(self, reminder):
+        super().__init__(spacing=5)
+        self.enabled = Gtk.CheckButton(label="Remind me", active=reminder is not None)
+        reminder = reminder or Reminder()
+        self.amount = Gtk.SpinButton.new_with_range(1, REMINDER_LIMITS[reminder.unit], 1)
+        self.amount.add_css_class("calendar-reminder-amount")
+        self.amount.set_numeric(True)
+        self.amount.set_width_chars(4)
+        self.amount.set_value(reminder.value)
+        self.amount.set_tooltip_text("How long before the event to send a notification")
+        self.units = Gtk.DropDown.new_from_strings(list(REMINDER_LIMITS))
+        self.units.set_selected(list(REMINDER_LIMITS).index(reminder.unit))
+        self.units.set_tooltip_text("Reminder time unit")
+        before = Gtk.Label(label="before")
+        before.add_css_class("popup-muted")
+        for widget in (self.enabled, self.amount, self.units, before):
+            self.append(widget)
+        self.enabled.connect("toggled", self.update_sensitivity)
+        self.units.connect("notify::selected", self.update_range)
+        self.update_sensitivity()
 
-    def on(self, day):
-        return self.db.execute(
-            "SELECT id, time, title FROM events WHERE day = ? ORDER BY time, id",
-            (day.isoformat(),),
-        ).fetchall()
+    def selected_unit(self):
+        return list(REMINDER_LIMITS)[self.units.get_selected()]
 
-    def days_in_month(self, day):
-        last = monthrange(day.year, day.month)[1]
-        rows = self.db.execute(
-            "SELECT DISTINCT day FROM events WHERE day BETWEEN ? AND ?",
-            (day.replace(day=1).isoformat(), day.replace(day=last).isoformat()),
-        )
-        return [date.fromisoformat(value).day for (value,) in rows]
+    def update_range(self, *_args):
+        self.amount.set_range(1, REMINDER_LIMITS[self.selected_unit()])
+
+    def update_sensitivity(self, *_args):
+        active = self.enabled.get_active()
+        self.amount.set_sensitive(active)
+        self.units.set_sensitive(active)
+
+    def set_timed(self, timed):
+        self.enabled.set_sensitive(timed)
+        self.enabled.set_tooltip_text(None if timed else "Enter a start time to set a reminder")
+        if not timed:
+            self.enabled.set_active(False)
+
+    def value(self):
+        if not self.enabled.get_active():
+            return None
+        self.amount.update()
+        return Reminder(self.amount.get_value_as_int(), self.selected_unit())
 
 
 class CalendarWindow(PopupWindow):
     def __init__(self, app, events):
         super().__init__(app, "Calendar", "arch-btw-calendar")
         self.events = events
+        self.active_options = None
         content = self.content
+        click = Gtk.GestureClick(button=0, propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        click.connect("pressed", self.dismiss_options)
+        content.add_controller(click)
 
         header = Gtk.Box(spacing=7)
         heading = Gtk.Label(label="Calendar", xalign=0, hexpand=True)
@@ -108,6 +119,17 @@ class CalendarWindow(PopupWindow):
         for child in (self.name, self.time, self.add_button):
             form.append(child)
         content.append(form)
+
+        repeat_row = Gtk.Box(spacing=7)
+        repeat_row.append(Gtk.Label(label="Repeat"))
+        self.repeat = repeat_picker()
+        repeat_row.append(self.repeat)
+        content.append(repeat_row)
+
+        self.reminder_fields = ReminderFields(None)
+        self.reminder_fields.set_timed(False)
+        self.time.connect("changed", lambda entry: self.reminder_fields.set_timed(bool(entry.get_text().strip())))
+        content.append(self.reminder_fields)
         self.error = Gtk.Label(xalign=0, wrap=True, visible=False)
         self.error.add_css_class("popup-error")
         content.append(self.error)
@@ -134,18 +156,91 @@ class CalendarWindow(PopupWindow):
             empty = Gtk.Label(label="No events", xalign=0)
             empty.add_css_class("popup-muted")
             self.rows.append(empty)
-        for event_id, time, title in events:
+        for event in events:
             row = Gtk.Box(spacing=9)
             row.add_css_class("calendar-event")
-            when = Gtk.Label(label=time or "All day", xalign=0, width_chars=6)
+            when = Gtk.Label(label=event.time or "All day", xalign=0, width_chars=6)
             when.add_css_class("calendar-event-time")
-            name = Gtk.Label(label=title, xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END)
-            name.set_tooltip_text(title)
-            remove = Gtk.Button(label="×", tooltip_text=f"Delete {title}")
-            remove.connect("clicked", self.remove_event, event_id)
-            for child in (when, name, remove):
-                row.append(child)
+            name = Gtk.Label(label=event.title, xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END)
+            name.set_tooltip_text(event.title)
+            remove = Gtk.Button(label="×", tooltip_text=f"Delete {event.title}")
+            remove.connect("clicked", self.remove_event, event)
+            row.append(when)
+            row.append(name)
+            if event.repeat != "once":
+                repeat_mark = Gtk.Label(label="↻", tooltip_text=REPEAT_LABELS[event.repeat])
+                repeat_mark.add_css_class("calendar-event-time")
+                row.append(repeat_mark)
+            row.append(self.options_button(event))
+            row.append(remove)
             self.rows.append(row)
+
+    def options_button(self, event):
+        label = event.reminder.label() if event.reminder else "Options"
+        tooltip = event.reminder.description() if event.reminder else "Edit repeat and reminder settings"
+        trigger = Gtk.MenuButton(label=label, tooltip_text=tooltip)
+        if event.reminder:
+            trigger.add_css_class("has-reminder")
+        # Let the desktop backdrop handle outside clicks instead of taking a popup grab.
+        popover = Gtk.Popover(autohide=False)
+        popover.add_css_class("calendar-reminder")
+        trigger.set_popover(popover)
+        popover.connect("map", lambda *_: self.show_options(trigger))
+        popover.connect("unmap", lambda *_: self.clear_options(trigger))
+        controls = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        popover.set_child(controls)
+
+        repeat_row = Gtk.Box(spacing=7)
+        repeat_row.append(Gtk.Label(label="Repeat"))
+        repeat = repeat_picker(event.repeat)
+        repeat_row.append(repeat)
+        controls.append(repeat_row)
+        reminder = ReminderFields(event.reminder)
+        reminder.set_timed(bool(event.time))
+        controls.append(reminder)
+        error = Gtk.Label(xalign=0, wrap=True, max_width_chars=30, visible=False)
+        error.add_css_class("popup-error")
+        controls.append(error)
+
+        def save(_button):
+            value = reminder.value()
+            selected_repeat = list(REPEAT_LABELS)[repeat.get_selected()]
+            try:
+                if value and value != event.reminder:
+                    enable_reminders()
+                self.events.set_options(event.id, selected_repeat, value)
+            except ValueError as problem:
+                error.set_label(str(problem))
+            except (OSError, sqlite3.Error, subprocess.SubprocessError):
+                error.set_label("Could not save the event settings.")
+            else:
+                popover.popdown()
+                self.refresh()
+                return
+            error.set_visible(True)
+
+        button = Gtk.Button(label="Save", halign=Gtk.Align.END)
+        button.add_css_class("popup-add")
+        button.connect("clicked", save)
+        controls.append(button)
+        return trigger
+
+    def show_options(self, trigger):
+        if self.active_options is not None and self.active_options is not trigger:
+            self.active_options.popdown()
+        self.active_options = trigger
+
+    def clear_options(self, trigger):
+        if self.active_options is trigger:
+            self.active_options = None
+
+    def dismiss_options(self, gesture, _press_count, x, y):
+        trigger = self.active_options
+        if trigger is None or gesture.get_current_event().get_surface() != self.get_surface():
+            return
+        picked = self.content.pick(x, y, Gtk.PickFlags.DEFAULT)
+        if picked is not trigger and (picked is None or not picked.is_ancestor(trigger)):
+            trigger.popdown()
 
     def show_error(self, message):
         self.error.set_label(message)
@@ -157,7 +252,11 @@ class CalendarWindow(PopupWindow):
             self.name.grab_focus()
             return
         try:
-            self.events.add(self.selected_day(), self.time.get_text(), title)
+            reminder = self.reminder_fields.value()
+            repeat = list(REPEAT_LABELS)[self.repeat.get_selected()]
+            if reminder:
+                enable_reminders()
+            self.events.add(self.selected_day(), self.time.get_text(), title, reminder, repeat)
         except ValueError as error:
             self.show_error(str(error))
             self.time.grab_focus()
@@ -165,13 +264,39 @@ class CalendarWindow(PopupWindow):
         except sqlite3.Error:
             self.show_error("Could not save the event.")
             return
+        except (OSError, subprocess.SubprocessError):
+            self.show_error("Could not start calendar reminders. Uncheck the reminder to save just the event.")
+            return
         self.name.set_text("")
         self.time.set_text("")
+        self.repeat.set_selected(0)
         self.error.set_visible(False)
         self.refresh()
         self.name.grab_focus()
 
-    def remove_event(self, _button, event_id):
+    def remove_event(self, _button, event):
+        if event.repeat == "once":
+            self.delete_event(event.id)
+            return
+        confirm = Gtk.AlertDialog(
+            message="Delete repeating event?",
+            detail="This removes every occurrence and its reminders.",
+            buttons=["Cancel", "Delete series"],
+            cancel_button=0,
+            default_button=0,
+        )
+
+        def chosen(dialog, result):
+            try:
+                choice = dialog.choose_finish(result)
+            except GLib.Error:
+                return
+            if choice == 1:
+                self.delete_event(event.id)
+
+        confirm.choose(self, None, chosen)
+
+    def delete_event(self, event_id):
         try:
             self.events.remove(event_id)
         except sqlite3.Error:
@@ -186,8 +311,7 @@ class CalendarApp(PopupApplication):
         super().__init__(CALENDAR_APP_ID, CLOCK_APP_ID)
 
     def build_window(self):
-        data_dir = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
-        return CalendarWindow(self, Events(data_dir / "arch-btw/calendar.sqlite3"))
+        return CalendarWindow(self, Events(calendar_path()))
 
 
 if __name__ == "__main__":
