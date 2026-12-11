@@ -129,7 +129,7 @@ def validate_settings(day, time, repeat, reminder, now):
     if repeat == "once":
         start = datetime.fromisoformat(f"{day.isoformat()}T{time}")
         if start <= now or reminder.due(start) <= now:
-            raise ValueError("That reminder time has passed. Choose a shorter lead time or a later event.")
+            raise ValueError("That reminder time has passed. Change the lead time or turn off the reminder.")
 
 
 class Events:
@@ -198,25 +198,34 @@ class Events:
             return None, None, None
         return reminder.value, reminder.unit, since
 
-    def set_options(self, event_id, repeat, reminder):
+    def update(self, event_id, day, time, title, repeat, reminder):
+        title = title.strip()
+        if not title:
+            raise ValueError("Enter an event name.")
+        time = event_time(time)
         self.validate_repeat(repeat)
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             event = next(self.select("id = ?", (event_id,)), None)
-            if event is None or (event.repeat, event.reminder) == (repeat, reminder):
-                return
+            if event is None:
+                raise ValueError("This event was removed.")
             now = datetime.now()
+            moved = (day, time) != (event.day, event.time)
             since = event.reminder_since
-            if event.reminder != reminder:
-                validate_settings(event.day, event.time, repeat, reminder, now)
+            if moved or event.reminder != reminder:
+                validate_settings(day, time, repeat, reminder, now)
                 since = now.isoformat()
-            elif repeat != "once":
+            elif repeat != event.repeat and repeat != "once":
                 # Newly added occurrences should get future reminders only.
                 since = now.isoformat()
+            if moved:
+                self.db.execute("DELETE FROM sent_reminders WHERE event_id = ? AND day >= ?",
+                                (event_id, now.date().isoformat()))
             self.db.execute("""
-                UPDATE events SET repeat_rule = ?, reminder_value = ?, reminder_unit = ?, reminder_since = ?
+                UPDATE events SET day = ?, time = ?, title = ?, repeat_rule = ?,
+                                  reminder_value = ?, reminder_unit = ?, reminder_since = ?
                 WHERE id = ?
-            """, (repeat, *self.reminder_settings(reminder, since), event_id))
+            """, (day.isoformat(), time, title, repeat, *self.reminder_settings(reminder, since), event_id))
 
     def select(self, condition, parameters):
         rows = self.db.execute(f"""

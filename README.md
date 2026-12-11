@@ -24,7 +24,7 @@ The Wi-Fi preview uses fictional network names.
 
 ### Calendar
 
-![Calendar popup showing a weekly event with a two-hour reminder and a new event set to repeat monthly with a one-day reminder](assets/screenshots/calendar.png)
+![Calendar on the bundled sunrise wallpaper with the Options menu open, showing editable name, date, and time fields plus repeat and reminder settings](assets/screenshots/calendar.png)
 
 ### Countdown
 
@@ -65,7 +65,7 @@ Hyprpaper loads the installed copy from `~/Pictures/wallpapers/arch-btw.png`. Th
 
 Click the **date** to open the calendar. Underlined dates have events. Select a day to see its events, then enter a name and optional 24-hour time to add an event. Events are stored locally on this computer. Click outside the calendar or press **Esc** to close it.
 
-For a timed event, turn on **Remind me** and choose a number and unit, from minutes through years. Use **Repeat** to schedule an event daily, weekly, monthly, or yearly. Monthly and yearly events use the last day of shorter months when needed. Use **Options** or the reminder badge to edit these settings for an existing event or series. Each occurrence can send its own notification while your user session is running, even with the calendar closed.
+For a timed event, turn on **Remind me** and choose a number and unit, from minutes through years. Use **Repeat** to schedule an event daily, weekly, monthly, or yearly. Monthly and yearly events use the last day of shorter months when needed. Use **Options** or the reminder badge to edit the name, date, time, repeat rule, or reminder. Editing a repeating event applies to the whole series. Each occurrence can send its own notification while your user session is running, even with the calendar closed.
 
 Click the **time** to start a countdown or set a one-time alarm in local 24-hour time. The newest alert appears in the center of Waybar. Click its countdown to manage active alerts, use the pause or play button to pause or resume a countdown, or use **×** to cancel the displayed alert. Alerts use desktop notifications and the system alarm sound while your systemd user session is active.
 

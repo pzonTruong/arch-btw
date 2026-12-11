@@ -51,18 +51,19 @@ class ReminderFields(Gtk.Box):
         self.amount.set_range(1, REMINDER_LIMITS[self.selected_unit()])
 
     def update_sensitivity(self, *_args):
-        active = self.enabled.get_active()
+        active = self.enabled.get_sensitive() and self.enabled.get_active()
         self.amount.set_sensitive(active)
         self.units.set_sensitive(active)
 
-    def set_timed(self, timed):
+    def set_timed(self, timed, *, clear=True):
         self.enabled.set_sensitive(timed)
         self.enabled.set_tooltip_text(None if timed else "Enter a start time to set a reminder")
-        if not timed:
+        if not timed and clear:
             self.enabled.set_active(False)
+        self.update_sensitivity()
 
     def value(self):
-        if not self.enabled.get_active():
+        if not self.enabled.get_sensitive() or not self.enabled.get_active():
             return None
         self.amount.update()
         return Reminder(self.amount.get_value_as_int(), self.selected_unit())
@@ -177,7 +178,9 @@ class CalendarWindow(PopupWindow):
 
     def options_button(self, event):
         label = event.reminder.label() if event.reminder else "Options"
-        tooltip = event.reminder.description() if event.reminder else "Edit repeat and reminder settings"
+        tooltip = "Edit event"
+        if event.reminder:
+            tooltip = f"Edit event · {event.reminder.description()}"
         trigger = Gtk.MenuButton(label=label, tooltip_text=tooltip)
         if event.reminder:
             trigger.add_css_class("has-reminder")
@@ -190,6 +193,25 @@ class CalendarWindow(PopupWindow):
         controls = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         popover.set_child(controls)
 
+        name = Gtk.Entry(text=event.title, placeholder_text="Event name", max_length=120)
+        heading = Gtk.Label(label="Edit series" if event.repeat != "once" else "Edit event", xalign=0)
+        heading.add_css_class("calendar-selection")
+        controls.append(heading)
+
+        details = Gtk.Grid(column_spacing=8, row_spacing=6)
+        date_label = "Start date" if event.repeat != "once" else "Date"
+        day_entry = Gtk.Entry(text=event.day.isoformat(), width_chars=10, max_length=10,
+                              placeholder_text="YYYY-MM-DD", tooltip_text="Date format YYYY-MM-DD")
+        time_entry = Gtk.Entry(text=event.time, width_chars=8, max_length=5,
+                               placeholder_text="HH:MM", tooltip_text="24-hour time, or leave blank for all day")
+        for column, (caption, field) in enumerate(((date_label, day_entry), ("Time", time_entry))):
+            field_label = Gtk.Label(label=caption, xalign=0)
+            field_label.add_css_class("popup-muted")
+            details.attach(field_label, column, 0, 1, 1)
+            details.attach(field, column, 1, 1, 1)
+        controls.append(name)
+        controls.append(details)
+
         repeat_row = Gtk.Box(spacing=7)
         repeat_row.append(Gtk.Label(label="Repeat"))
         repeat = repeat_picker(event.repeat)
@@ -197,31 +219,46 @@ class CalendarWindow(PopupWindow):
         controls.append(repeat_row)
         reminder = ReminderFields(event.reminder)
         reminder.set_timed(bool(event.time))
+        time_entry.connect("changed", lambda entry: reminder.set_timed(bool(entry.get_text().strip()), clear=False))
         controls.append(reminder)
         error = Gtk.Label(xalign=0, wrap=True, max_width_chars=30, visible=False)
         error.add_css_class("popup-error")
         controls.append(error)
 
-        def save(_button):
-            value = reminder.value()
-            selected_repeat = list(REPEAT_LABELS)[repeat.get_selected()]
+        def save(_widget):
             try:
+                new_day = date.fromisoformat(day_entry.get_text().strip())
+            except ValueError:
+                error.set_label("Enter a date in YYYY-MM-DD format.")
+                error.set_visible(True)
+                day_entry.grab_focus()
+                return
+            try:
+                value = reminder.value()
                 if value and value != event.reminder:
                     enable_reminders()
-                self.events.set_options(event.id, selected_repeat, value)
+                self.events.update(
+                    event.id, new_day, time_entry.get_text(), name.get_text(),
+                    list(REPEAT_LABELS)[repeat.get_selected()], value,
+                )
             except ValueError as problem:
                 error.set_label(str(problem))
             except (OSError, sqlite3.Error, subprocess.SubprocessError):
                 error.set_label("Could not save the event settings.")
             else:
                 popover.popdown()
-                self.refresh()
+                if new_day != event.day and new_day != self.selected_day():
+                    self.calendar.set_date(GLib.DateTime.new_local(new_day.year, new_day.month, new_day.day, 12, 0, 0))
+                else:
+                    self.refresh()
                 return
             error.set_visible(True)
 
         button = Gtk.Button(label="Save", halign=Gtk.Align.END)
         button.add_css_class("popup-add")
         button.connect("clicked", save)
+        for field in (name, day_entry, time_entry):
+            field.connect("activate", save)
         controls.append(button)
         return trigger
 
