@@ -54,7 +54,7 @@ window#waybar {
 
 #workspaces button:hover, #taskbar button:hover,
 #custom-launcher:hover, #mpris:hover, #pulseaudio:hover,
-#custom-notification:hover, #custom-language:hover,
+#custom-notification:hover, #custom-language:hover, #clock:hover,
 #cpu:hover, #memory:hover, #disk:hover, #battery:hover {
     background: @hover;
 }
@@ -71,6 +71,33 @@ window#waybar {
 
 #clock, #custom-language {
     border-left: 1px solid @border;
+}
+
+#clock.time {
+    color: @lavender;
+    font-weight: bold;
+}
+
+#custom-clock-status, #custom-clock-pause, #custom-clock-cancel {
+    padding: 0 7px;
+    color: @lavender;
+}
+
+#custom-clock-status {
+    font-weight: bold;
+}
+
+#custom-clock-status.paused {
+    color: @amber;
+}
+
+#custom-clock-cancel {
+    color: @rose;
+    font-size: 17px;
+}
+
+#custom-clock-status:hover, #custom-clock-pause:hover, #custom-clock-cancel:hover {
+    background: @hover;
 }
 
 #pulseaudio-slider {

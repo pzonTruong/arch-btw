@@ -22,6 +22,20 @@ Open the app launcher from the Waybar grid icon or with **Super+R**.
 
 The Wi-Fi preview uses fictional network names.
 
+### Calendar
+
+![Calendar popup with two sample events listed below the selected date](assets/screenshots/calendar.png)
+
+### Countdown
+
+![Countdown tab showing duration entry, presets, and active alerts](assets/screenshots/countdown.png)
+
+### Alarm
+
+![Alarm tab showing a 24-hour time entry and active alerts](assets/screenshots/alarm.png)
+
+The calendar and clock previews use sample events and alerts.
+
 ## Install on Arch Linux
 
 Use an up-to-date Arch system with support for Hyprland’s Lua configuration. This setup was developed on Hyprland 0.57.2. Run the installer as your desktop user.
@@ -48,6 +62,10 @@ The installer uses the bundled sunrise by default. To use a different PNG, run t
 Hyprpaper loads the installed copy from `~/Pictures/wallpapers/arch-btw.png`. The original artwork for this repo is available as [PNG](assets/sunrise.png) and [SVG](assets/sunrise.svg).
 
 ## Shortcuts
+
+Click the **date** to open the calendar. Underlined dates have events. Select a day to see its events, then enter a name and optional 24-hour time to add an event. Events are stored locally on this computer.
+
+Click the **time** to start a countdown or set a one-time alarm in local 24-hour time. The newest alert appears in the center of Waybar. Click its countdown to manage active alerts, use the pause or play button to pause or resume a countdown, or use **×** to cancel the displayed alert. Alerts use desktop notifications and the system alarm sound while your systemd user session is active.
 
 | Shortcut | Action |
 | --- | --- |

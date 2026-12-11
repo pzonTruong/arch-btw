@@ -13,6 +13,7 @@
     "wlr/taskbar"
   ],
   "modules-center": [
+    "group/clock-alerts",
     "mpris"
   ],
   "modules-right": [
@@ -22,7 +23,8 @@
     "custom/connectivity",
     "custom/notification",
     "custom/language",
-    "clock"
+    "clock#date",
+    "clock#time"
   ],
   "custom/launcher": {
     "format": "󰀻",
@@ -43,9 +45,43 @@
       "*": 5
     }
   },
-  "clock": {
-    "format": "{:%a %d %b | %H:%M}",
-    "tooltip-format": "<tt>{calendar}</tt>"
+  "clock#date": {
+    "format": "{:%a %d %b}",
+    "tooltip": false,
+    "on-click": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/calendar-popup.py\""
+  },
+  "clock#time": {
+    "format": "{:%H:%M}",
+    "tooltip": false,
+    "on-click": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/clock-tools.py\""
+  },
+  "group/clock-alerts": {
+    "orientation": "horizontal",
+    "modules": ["custom/clock-status", "custom/clock-pause", "custom/clock-cancel"]
+  },
+  "custom/clock-status": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/clock-tools.py\" --watch status",
+    "on-click": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/clock-tools.py\"",
+    "return-type": "json",
+    "hide-empty-text": true,
+    "exec-on-event": false,
+    "restart-interval": 5
+  },
+  "custom/clock-pause": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/clock-tools.py\" --watch pause",
+    "on-click": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/clock-tools.py\" --toggle",
+    "return-type": "json",
+    "hide-empty-text": true,
+    "exec-on-event": false,
+    "restart-interval": 5
+  },
+  "custom/clock-cancel": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/clock-tools.py\" --watch cancel",
+    "on-click": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/clock-tools.py\" --cancel",
+    "return-type": "json",
+    "hide-empty-text": true,
+    "exec-on-event": false,
+    "restart-interval": 5
   },
   "pulseaudio": {
     "format": "{icon} {volume}%",

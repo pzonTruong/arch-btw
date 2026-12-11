@@ -50,11 +50,11 @@ if "$install_dependencies"; then
     packages=(
         hyprland hyprland-guiutils hyprlauncher hyprpaper rofi
         swaync ghostty dolphin networkmanager network-manager-applet
-        nm-connection-editor libnm bluez bluez-utils blueman upower python-gobject
+        nm-connection-editor libnm bluez bluez-utils blueman upower python-gobject gtk4-layer-shell
         pipewire-audio pipewire-pulse wireplumber playerctl pavucontrol
         fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt
         fcitx5-unikey fcitx5-chinese-addons
-        grim slurp wl-clipboard libnotify jq brightnessctl btop
+        grim slurp wl-clipboard libnotify sound-theme-freedesktop jq brightnessctl btop
         noto-fonts noto-fonts-cjk ttf-jetbrains-mono-nerd
     )
     if ! command -v waybar >/dev/null; then packages+=(waybar); fi

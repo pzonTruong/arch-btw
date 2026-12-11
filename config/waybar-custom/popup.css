@@ -1,0 +1,125 @@
+.waybar-popup {
+    background: transparent;
+    color: #eee6d6;
+    font-family: "Noto Sans", sans-serif;
+    font-size: 13px;
+}
+
+.popup-content {
+    background: rgba(60, 55, 73, 0.96);
+    border: 1px solid #a89ab7;
+    border-radius: 9px;
+    padding: 14px;
+}
+
+.popup-title {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.calendar-selection {
+    color: #eee6d6;
+    font-weight: bold;
+}
+
+.popup-muted {
+    color: #d1c8db;
+    font-size: 12px;
+}
+
+.waybar-popup calendar {
+    color: #eee6d6;
+    background: #494457;
+    border: 1px solid #756d80;
+    border-radius: 6px;
+}
+
+.waybar-popup calendar header {
+    color: #eee6d6;
+    background: #534d61;
+    padding: 3px;
+}
+
+.waybar-popup calendar label.day-number {
+    padding: 5px;
+}
+
+.waybar-popup calendar label.other-month {
+    color: #afa4bc;
+}
+
+.waybar-popup calendar label.today {
+    color: #b9d5df;
+    font-weight: bold;
+}
+
+.waybar-popup calendar label.day-number:checked {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.waybar-popup calendar label.day-number:selected {
+    background: #d1c8db;
+    color: #3e394b;
+    border-radius: 4px;
+}
+
+.waybar-popup button, .waybar-popup entry {
+    color: #eee6d6;
+    background: #534d61;
+    border: 1px solid #756d80;
+    border-radius: 5px;
+    box-shadow: none;
+    min-height: 24px;
+    padding: 2px 6px;
+}
+
+.waybar-popup button:hover {
+    background: #655d75;
+}
+
+.waybar-popup .clock-tabs button {
+    min-width: 138px;
+}
+
+.waybar-popup .clock-tabs button:checked {
+    background: #d1c8db;
+    border-color: #d1c8db;
+    color: #3e394b;
+}
+
+.waybar-popup button:focus-visible, .waybar-popup entry:focus-visible {
+    outline: 2px solid #b9d5df;
+    outline-offset: 1px;
+}
+
+.waybar-popup .popup-add {
+    color: #3e394b;
+    background: #d1c8db;
+    border-color: #d1c8db;
+    font-weight: bold;
+}
+
+.waybar-popup .popup-add:hover {
+    background: #eee6d6;
+}
+
+.waybar-popup .popup-add:disabled {
+    color: #d1c8db;
+    background: #494457;
+    border-color: #756d80;
+}
+
+.calendar-event {
+    background: #494457;
+    border-radius: 5px;
+    padding: 3px 5px 3px 8px;
+}
+
+.calendar-event-time {
+    color: #b9d5df;
+}
+
+.popup-error {
+    color: #ffc2cd;
+}
