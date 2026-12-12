@@ -273,6 +273,29 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(scripts .. "/toggle-pastel-search.sh"))
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(scripts .. "/switch-pastel-window.sh"))
+
+local function accept_window_switcher()
+    local runtime = os.getenv("XDG_RUNTIME_DIR")
+    if not runtime then return end
+    local pid_file = io.open(runtime .. "/rofi-pastel-windows.pid", "r")
+    if not pid_file then return end
+    local pid = tonumber(pid_file:read("*l"))
+    pid_file:close()
+    for _, layer in ipairs(hl.get_layers({ namespace = "rofi" })) do
+        if layer.mapped and layer.pid == pid then
+            hl.dispatch(hl.dsp.send_key_state({ mods = "", key = "Return", state = "down" }))
+            hl.dispatch(hl.dsp.send_key_state({ mods = "", key = "Return", state = "up" }))
+            return
+        end
+    end
+end
+
+hl.on("input.keyboard.key", function(keycode, _, state)
+    -- Hyprland reports XKB keycodes for the left and right Alt keys.
+    if state == 0 and (keycode == 64 or keycode == 108) then
+        accept_window_switcher()
+    end
+end)
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
