@@ -168,13 +168,18 @@ class ClockWindow(PopupWindow):
 
 
 class ClockApp(PopupApplication):
-    def __init__(self, clock):
+    def __init__(self, clock, *, alarm=False):
         super().__init__(CLOCK_APP_ID, CALENDAR_APP_ID)
         self.clock = clock
+        self.alarm = alarm
 
     def build_window(self):
-        return ClockWindow(self, self.clock)
+        window = ClockWindow(self, self.clock)
+        if self.alarm:
+            window.stack.set_visible_child_name("alarm")
+            window.alarm_time.grab_focus()
+        return window
 
 
-def open_clock_popup(clock):
-    return ClockApp(clock).run([])
+def open_clock_popup(clock, *, alarm=False):
+    return ClockApp(clock, alarm=alarm).run([])

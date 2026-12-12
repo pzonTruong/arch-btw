@@ -272,14 +272,18 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(scripts .. "/toggle-pastel-search.sh"))
+hl.bind("ALT + Tab", hl.dsp.exec_cmd(scripts .. "/switch-pastel-window.sh"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
--- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+-- Focus, move, or resize a window with the arrow keys.
+for _, arrow in ipairs({ {"left", -40, 0}, {"right", 40, 0}, {"up", 0, -40}, {"down", 0, 40} }) do
+    local direction, x, y = table.unpack(arrow)
+    hl.bind(mainMod .. " + " .. direction, hl.dsp.focus({ direction = direction }))
+    hl.bind(mainMod .. " + SHIFT + " .. direction, hl.dsp.window.move({ direction = direction }))
+    hl.bind(mainMod .. " + CTRL + " .. direction,
+        hl.dsp.window.resize({ x = x, y = y, relative = true }), { repeating = true })
+end
 
 -- Cycle through existing workspaces on the current monitor.
 hl.bind(mainMod .. " + Tab", hl.dsp.focus({ workspace = "m+1" }))
@@ -323,6 +327,8 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(waybar))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(scripts .. "/show-desktop.sh"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
+hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd([[python3 "${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/calendar-popup.py"]]))
+hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd([[python3 "${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/clock-tools.py" --alarm]]))
 hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd(scripts .. "/desktop-menu.sh network"))
 
 

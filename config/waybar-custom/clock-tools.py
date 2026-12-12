@@ -261,6 +261,6 @@ if __name__ == "__main__":
         else:
             from clock_popup import open_clock_popup
 
-            open_clock_popup(sys.modules[__name__])
+            open_clock_popup(sys.modules[__name__], alarm=sys.argv[1:] == ["--alarm"])
     except subprocess.CalledProcessError as error:
         notify("Clock tools", (error.stderr or "").strip() or "Unable to complete the clock action.", "critical")

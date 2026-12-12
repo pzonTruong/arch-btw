@@ -1,0 +1,25 @@
+@import "super-r.rasi"
+
+window {
+    width: 680px;
+}
+
+entry {
+    placeholder: "Find an open window";
+}
+
+element {
+    children: [element-text];
+}
+
+element-text normal, element-text alternate {
+    text-color: #eee6d6;
+}
+
+element-text selected {
+    text-color: #3e394b;
+}
+
+textbox-keys {
+    str: "↑ ↓ Navigate   ·   Enter Switch   ·   Esc Close";
+}

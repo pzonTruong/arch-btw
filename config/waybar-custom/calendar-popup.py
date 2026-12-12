@@ -348,7 +348,9 @@ class CalendarApp(PopupApplication):
         super().__init__(CALENDAR_APP_ID, CLOCK_APP_ID)
 
     def build_window(self):
-        return CalendarWindow(self, Events(calendar_path()))
+        window = CalendarWindow(self, Events(calendar_path()))
+        window.name.grab_focus()
+        return window
 
 
 if __name__ == "__main__":
