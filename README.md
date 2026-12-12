@@ -73,6 +73,7 @@ Click the **time** to start a countdown or set a one-time alarm in local 24-hour
 | --- | --- |
 | Super+R | Open or close the pastel app launcher |
 | Super+Q / Super+E | Open Ghostty or Dolphin |
+| Super+Tab | Cycle through open workspaces on the current monitor with a short slide and fade |
 | Super+1–0 | Switch workspaces |
 | Super+Shift+1–0 | Move a window to a workspace |
 | Super+D | Show the desktop |
