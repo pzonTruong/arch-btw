@@ -4,8 +4,8 @@ window {
     width: 680px;
 }
 
-entry {
-    placeholder: "Find an open window";
+mainbox {
+    children: [listview, textbox-keys];
 }
 
 element {

@@ -18,9 +18,9 @@ Open the app launcher from the Waybar grid icon or with **Super+R**.
 
 ### Alt+Tab window switcher
 
-![Pastel Rofi window switcher over the bundled sunrise wallpaper, with a sample window highlighted and a Release Alt to switch hint](assets/screenshots/window-switcher.png)
+![Pastel Alt+Tab window list over the bundled sunrise wallpaper, showing three sample windows and the Release Alt to switch hint](assets/screenshots/window-switcher.png)
 
-Hold **Alt** and tap **Tab** to cycle through open windows. Release **Alt** to switch to the highlighted window, or press **Esc** to cancel.
+Tap **Alt+Tab** to switch to the previous window. Keep holding **Alt** after pressing **Tab** to open the window list, then press **Tab** again to cycle. Release **Alt** to switch to the highlighted window, or press **Esc** to cancel.
 
 ### Wi-Fi popup
 
@@ -80,7 +80,7 @@ Click the **time** to start a countdown or set a one-time alarm in local 24-hour
 | Shortcut | Action |
 | --- | --- |
 | Super+R | Open or close the pastel app launcher |
-| Alt+Tab | Cycle through open windows and release Alt to switch |
+| Alt+Tab | Tap to switch to the previous window, or hold Alt to cycle through the window list |
 | Super+Q / Super+E | Open Ghostty or Dolphin |
 | Super+Tab | Cycle through open workspaces on the current monitor with a short slide and fade |
 | Super+Arrows | Focus a neighboring window |
