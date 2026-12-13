@@ -69,6 +69,8 @@ Hyprpaper loads the installed copy from `~/Pictures/wallpapers/arch-btw.png`. Th
 
 ## Shortcuts
 
+Waybar shows the current media title during playback and clears it when playback stops or you close the playing tab.
+
 Click the **date** to open the calendar. Underlined dates have events. Select a day to see its events, then enter a name and optional 24-hour time to add an event. Events are stored locally on this computer. Click outside the calendar or press **Esc** to close it.
 
 For a timed event, turn on **Remind me** and choose a number and unit, from minutes through years. Use **Repeat** to schedule an event daily, weekly, monthly, or yearly. Monthly and yearly events use the last day of shorter months when needed. Use **Options** or the reminder badge to edit the name, date, time, repeat rule, or reminder. Editing a repeating event applies to the whole series. Each occurrence can send its own notification while your user session is running, even with the calendar closed.

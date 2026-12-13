@@ -14,7 +14,7 @@
   ],
   "modules-center": [
     "group/clock-alerts",
-    "mpris"
+    "custom/media"
   ],
   "modules-right": [
     "group/hardware",
@@ -209,17 +209,14 @@
     "tooltip-format": "Battery: {capacity}%\nRemaining: {time}\nHealth: {health}%",
     "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/desktop-menu.sh\" battery"
   },
-  "mpris": {
-    "player": "playerctld",
-    "format": "{title}",
-    "format-playing": "{title}",
-    "format-paused": "󰏤 {title}",
-    "format-stopped": "",
-    "hide-on-paused": true,
-    "title-len": 28,
+  "custom/media": {
+    "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar-custom/media-status.py\"",
+    "return-type": "json",
+    "hide-empty-text": true,
+    "exec-on-event": false,
+    "restart-interval": 5,
+    "format": "{}",
     "max-length": 32,
-    "tooltip": true,
-    "tooltip-format": "{title}\n{artist}\n{player}\n{position} / {length}",
     "on-click": "playerctl play-pause",
     "on-click-middle": "playerctl previous",
     "on-click-right": "playerctl next",

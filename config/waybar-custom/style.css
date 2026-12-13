@@ -21,7 +21,7 @@ window#waybar {
     border-radius: 5px;
 }
 
-#mpris {
+#custom-media {
     padding: 0 6px;
 }
 
@@ -53,13 +53,13 @@ window#waybar {
 }
 
 #workspaces button:hover, #taskbar button:hover,
-#custom-launcher:hover, #mpris:hover, #pulseaudio:hover,
+#custom-launcher:hover, #custom-media:hover, #pulseaudio:hover,
 #custom-notification:hover, #custom-language:hover, #clock:hover,
 #cpu:hover, #memory:hover, #disk:hover, #battery:hover {
     background: @hover;
 }
 
-#custom-launcher, #cpu, #mpris { color: @lavender; }
+#custom-launcher, #cpu, #custom-media { color: @lavender; }
 #memory, #custom-connectivity.wifi, #custom-connectivity.ethernet { color: @blue; }
 #custom-connectivity.bluetooth-on { text-decoration: underline; text-decoration-color: @lavender; }
 #disk { color: @rose; }
